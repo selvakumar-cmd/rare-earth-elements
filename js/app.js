@@ -1,12 +1,14 @@
 /**
- * Rare Earth Elements — Flagship Editorial Interactive Controller
+ * Rare Earth Elements — Creative Editorial Flagship Controller
  */
 
 (function () {
-  const { collections, cosmicRituals, products, standardPages } = window.REE_DATA;
+  const { collections, botanicalAlchemy, cosmicRituals, products, standardPages } = window.REE_DATA;
 
   const state = {
     activeLine: 'all',
+    activeEnergy: 'all',
+    activeAlchemy: 'lotus',
     activeRitual: 'surya',
     bag: [
       { productId: 'ree-chk-01', qty: 1 },
@@ -39,11 +41,79 @@
     }
   }
 
+  function getBotanicalLineArt(id) {
+    if (id === 'vetiver') {
+      return `<svg class="alchemy-botanical-svg" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M42 12v30M42 42c-6 10-16 18-20 30M42 42c6 10 16 18 20 30M42 42c-2 12-5 24-4 32M42 42c2 12 5 24 4 32"/><path d="M42 26c-8-6-16-8-22-4M42 22c8-6 16-8 22-4" stroke-linecap="round"/><circle cx="42" cy="42" r="36" stroke-dasharray="2 4" stroke-opacity="0.45"/></svg>`;
+    }
+    if (id === 'sandalwood') {
+      return `<svg class="alchemy-botanical-svg" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="42" cy="42" r="34" stroke-opacity="0.35"/><path d="M26 56c10-18 22-24 32-30"/><path d="M24 44c12-10 24-12 36-10"/><ellipse cx="42" cy="42" rx="22" ry="9" transform="rotate(-30 42 42)"/><circle cx="42" cy="42" r="4" fill="currentColor"/></svg>`;
+    }
+    if (id === 'jasmine') {
+      return `<svg class="alchemy-botanical-svg" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="42" cy="42" r="34" stroke-dasharray="3 4" stroke-opacity="0.4"/><path d="M42 20c3 8 2 14 0 18-2-4-3-10 0-18zM42 64c3-8 2-14 0-18-2 4-3 10 0 18zM20 42c8-3 14-2 18 0-4 2-10 3-18 0zM64 42c-8-3-14-2-18 0 4 2 10 3 18 0z"/><circle cx="42" cy="42" r="4.5"/></svg>`;
+    }
+    return `<svg class="alchemy-botanical-svg" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="42" cy="42" r="34" stroke-opacity="0.35"/><path d="M42 16c6 10 8 20 0 34-8-14-6-24 0-34z"/><path d="M42 50c-14-4-22-13-24-24 10 1 18 8 24 24z"/><path d="M42 50c14-4 22-13 24-24-10 1-18 8-24 24z"/><path d="M18 62c9 2 16 1 24-2 8 3 15 4 24 2" stroke-linecap="round"/></svg>`;
+  }
+
   function formatINR(amount) {
     return '₹' + Number(amount).toLocaleString('en-IN');
   }
 
-  // 1. Photographic 5-Line Collection Portals
+  // 1. Sensory Alchemy Interactive Showcase
+  function renderAlchemy() {
+    const wheel = $('#alchemy-wheel');
+    const noteCard = $('#alchemy-note-card');
+    if (!wheel || !noteCard) return;
+
+    wheel.innerHTML = botanicalAlchemy
+      .map(
+        (b) => `
+      <button type="button" class="alchemy-node ${state.activeAlchemy === b.id ? 'active' : ''}" data-alchemy="${b.id}">
+        <span class="alchemy-node-dot" style="background:${b.accentColor}"></span>
+        <small>${b.sanskrit}</small>
+        <h4>${b.name}</h4>
+      </button>
+    `
+      )
+      .join('');
+
+    const current = botanicalAlchemy.find((b) => b.id === state.activeAlchemy) || botanicalAlchemy[0];
+    noteCard.innerHTML = `
+      ${getBotanicalLineArt(current.id)}
+      <span class="eyebrow eyebrow--dark">${current.sanskrit}</span>
+      <h3 class="section-heading" style="font-size:2.1rem;margin-top:0.35rem;">${current.name}</h3>
+      <p style="font-family:var(--font-serif);font-style:italic;font-size:1.18rem;color:var(--mahogany-soft);margin-top:0.65rem;">
+        “${current.note}”
+      </p>
+      <div class="alchemy-meta-grid">
+        <div class="alchemy-meta-item">
+          <small>Botanical Origin</small>
+          <p>${current.origin}</p>
+        </div>
+        <div class="alchemy-meta-item">
+          <small>Apothecary Craft</small>
+          <p>${current.craft}</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="alchemy-explore-btn">
+        Explore ${current.featuredLineLabel} →
+      </button>
+    `;
+
+    $$('[data-alchemy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeAlchemy = btn.dataset.alchemy;
+        renderAlchemy();
+      });
+    });
+
+    $('#alchemy-explore-btn')?.addEventListener('click', () => {
+      state.activeEnergy = 'all';
+      setActiveLine(current.featuredLine);
+      $('#shop').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // 2. Asymmetric Photographic 5-Line Collection Portals
   function renderCollections() {
     const grid = $('#collections-grid');
     if (!grid) return;
@@ -58,6 +128,7 @@
           <span class="collection-sku-pill">${col.skuCount} SKUs</span>
         </div>
         <div class="collection-meta">
+          <span class="collection-index-tag">${col.indexLabel}</span>
           <h3>${col.title}</h3>
           <p>${col.tagline}</p>
           <span class="collection-link">Explore Line →</span>
@@ -69,13 +140,14 @@
 
     $$('.collection-card').forEach((card) => {
       card.addEventListener('click', () => {
+        state.activeEnergy = 'all';
         setActiveLine(card.dataset.line);
         $('#shop').scrollIntoView({ behavior: 'smooth' });
       });
     });
   }
 
-  // 2. Cosmic Rituals Lookbook Switcher (Surya / Chandra / Shani)
+  // 3. Cosmic Rituals Lookbook Switcher
   function renderCosmicRitual() {
     const shell = $('#cosmic-ritual-panel');
     if (!shell) return;
@@ -117,7 +189,7 @@
     renderCosmicRitual();
   }
 
-  // 3. Shop Filter Tabs
+  // 4. Shop Filter Tabs + Energy Aura Strip
   function renderFilterTabs() {
     const container = $('#filter-tabs');
     if (!container) return;
@@ -142,28 +214,71 @@
     });
   }
 
+  function renderEnergyStrip() {
+    const container = $('#energy-pills');
+    if (!container) return;
+
+    const energies = [
+      { id: 'all', label: 'All Energies', color: '#B79555' },
+      { id: 'sun', label: 'Surya · Radiance', color: '#C88A2B' },
+      { id: 'moon', label: 'Chandra · Calm', color: '#7E8E9F' },
+      { id: 'earth', label: 'Prithvi · Grounding', color: '#8C3B2B' },
+      { id: 'heart', label: 'Anahata · Floral', color: '#5A7D62' },
+      { id: 'saturn', label: 'Shani · Deep Rest', color: '#484B6A' },
+    ];
+
+    container.innerHTML = energies
+      .map(
+        (e) => `
+      <button type="button" class="energy-pill ${state.activeEnergy === e.id ? 'active' : ''}" data-energy="${e.id}">
+        <span class="chakra-dot" style="background:${e.color}"></span>
+        ${e.label}
+      </button>
+    `
+      )
+      .join('');
+
+    $$('[data-energy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeEnergy = btn.dataset.energy;
+        renderEnergyStrip();
+        renderProducts();
+      });
+    });
+  }
+
   function setActiveLine(lineId) {
     state.activeLine = lineId;
     renderFilterTabs();
     renderProducts();
   }
 
-  // 4. Photographic Product Cards
+  // 5. Photographic Product Cards with Hover Aroma Notes Reveal
   function renderProducts() {
     const grid = $('#products-grid');
     const counter = $('#sku-counter');
     if (!grid) return;
 
-    const filtered =
-      state.activeLine === 'all'
-        ? products
-        : products.filter((p) => p.line === state.activeLine);
+    const filtered = products.filter((p) => {
+      const matchLine = state.activeLine === 'all' || p.line === state.activeLine;
+      const matchEnergy = state.activeEnergy === 'all' || p.energyKey === state.activeEnergy;
+      return matchLine && matchEnergy;
+    });
 
     if (counter) {
       const colInfo = collections.find((c) => c.id === state.activeLine);
-      counter.textContent = colInfo
-        ? `Showing ${filtered.length} featured previews of ${colInfo.skuCount} SKUs in ${colInfo.title}`
-        : `Showing ${filtered.length} featured previews across 5 lines (28 SKUs planned)`;
+      if (state.activeEnergy !== 'all') {
+        counter.textContent = `Showing ${filtered.length} matching celestial blends`;
+      } else {
+        counter.textContent = colInfo
+          ? `Showing ${filtered.length} featured previews of ${colInfo.skuCount} SKUs in ${colInfo.title}`
+          : `Showing ${filtered.length} featured previews across 5 lines (28 SKUs planned)`;
+      }
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:2.5rem 0;color:var(--mahogany-soft);">No preview blends match that exact combination. Try selecting "All Energies" or "All Lines".</p>`;
+      return;
     }
 
     grid.innerHTML = filtered
@@ -178,7 +293,13 @@
           </span>
           <span class="sku-tag">${p.sku}</span>
           <img class="product-photo" src="${p.image}" alt="${p.name}" style="object-position:${p.objectPosition || 'center'}" loading="lazy" />
-          <div class="product-hover-bar">Quick View Ritual &amp; Notes</div>
+          <div class="product-hover-bar">
+            <div class="aroma-mini-row">
+              <span><strong>Top</strong>${p.aromaNotes.top}</span>
+              <span><strong>Heart</strong>${p.aromaNotes.heart}</span>
+              <span><strong>Base</strong>${p.aromaNotes.base}</span>
+            </div>
+          </div>
         </div>
         <div class="product-body">
           <span class="product-line-label">${p.lineLabel} · ${p.volume}</span>
@@ -209,7 +330,7 @@
     });
   }
 
-  // 5. Product Detail Modal
+  // 6. Product Detail Modal
   function openProductModal(productId) {
     const p = products.find((item) => item.id === productId);
     if (!p) return;
@@ -231,6 +352,14 @@
             ${formatINR(p.price)} <span style="font-family:var(--font-sans);font-size:0.78rem;font-weight:400;color:var(--mahogany-soft);">· ${p.volume} · Small-Batch Packaging</span>
           </p>
 
+          <div class="detail-block">
+            <h5>Aroma Pyramid</h5>
+            <div class="aroma-mini-row" style="font-size:0.84rem;margin-top:0.4rem;">
+              <span><strong>Top Note</strong>${p.aromaNotes.top}</span>
+              <span><strong>Heart Note</strong>${p.aromaNotes.heart}</span>
+              <span><strong>Base Note</strong>${p.aromaNotes.base}</span>
+            </div>
+          </div>
           <div class="detail-block">
             <h5>Sensory Profile</h5>
             <p>${p.sensoryProfile}</p>
@@ -263,7 +392,7 @@
     openModal('#product-modal');
   }
 
-  // 6. Standard Pages Modal
+  // 7. Standard Pages Modal
   function openStandardPage(pageKey) {
     const page = standardPages[pageKey];
     if (!page) return;
@@ -287,14 +416,11 @@
     document.body.style.overflow = '';
   }
 
-  // 7. Ritual Bag / Enquiry Drawer
+  // 8. Ritual Bag / Enquiry Drawer
   function addToBag(productId) {
     const existing = state.bag.find((item) => item.productId === productId);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      state.bag.push({ productId, qty: 1 });
-    }
+    if (existing) existing.qty += 1;
+    else state.bag.push({ productId, qty: 1 });
     renderBag();
   }
 
@@ -302,9 +428,7 @@
     const idx = state.bag.findIndex((item) => item.productId === productId);
     if (idx === -1) return;
     state.bag[idx].qty += delta;
-    if (state.bag[idx].qty <= 0) {
-      state.bag.splice(idx, 1);
-    }
+    if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
     renderBag();
   }
 
@@ -359,12 +483,8 @@
 
     waBtn.setAttribute('href', `https://wa.me/918082474043?text=${encodeURIComponent(waMessage)}`);
 
-    $$('[data-qty-minus]').forEach((b) =>
-      b.addEventListener('click', () => updateQty(b.dataset.qtyMinus, -1))
-    );
-    $$('[data-qty-plus]').forEach((b) =>
-      b.addEventListener('click', () => updateQty(b.dataset.qtyPlus, 1))
-    );
+    $$('[data-qty-minus]').forEach((b) => b.addEventListener('click', () => updateQty(b.dataset.qtyMinus, -1)));
+    $$('[data-qty-plus]').forEach((b) => b.addEventListener('click', () => updateQty(b.dataset.qtyPlus, 1)));
   }
 
   function openBagDrawer() {
@@ -376,7 +496,7 @@
     document.body.style.overflow = '';
   }
 
-  // 8. Guided Discovery Form
+  // 9. Guided Discovery Form
   function initDiscovery() {
     $$('[data-skin]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -407,11 +527,7 @@
       const notes = $('#visitor-notes').value.trim();
 
       const matches = products
-        .filter(
-          (p) =>
-            p.tags.includes(state.discovery.mood) ||
-            p.tags.includes(state.discovery.skin)
-        )
+        .filter((p) => p.tags.includes(state.discovery.mood) || p.tags.includes(state.discovery.skin))
         .slice(0, 3);
 
       const waText = `Namaste! I'm ${name}.\nI completed the Rare Earth Elements Guided Discovery:\n• Skin/Ritual Focus: ${state.discovery.skinLabel}\n• Mood/Intention: ${state.discovery.moodLabel}\n• Preferred Reply: ${channel} (${contact})\n${
@@ -460,8 +576,22 @@
     });
   }
 
-  // 9. Smooth Scroll-Reveal Observer
-  function initScrollReveal() {
+  // 10. Scroll Progress Bar & Reveal Observer
+  function initScrollEffects() {
+    const bar = $('#scroll-progress-bar');
+    if (bar) {
+      window.addEventListener(
+        'scroll',
+        () => {
+          const doc = document.documentElement;
+          const scrollable = doc.scrollHeight - window.innerHeight;
+          const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+          bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        },
+        { passive: true }
+      );
+    }
+
     const items = $$('.reveal');
     if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('in-view'));
@@ -482,20 +612,28 @@
   }
 
   function init() {
+    renderAlchemy();
     renderCollections();
     initCosmicRitualTabs();
     renderFilterTabs();
+    renderEnergyStrip();
     renderProducts();
     renderBag();
     initDiscovery();
-    initScrollReveal();
+    initScrollEffects();
 
-    $('#mobile-menu-btn')?.addEventListener('click', () => {
-      $('#nav-links').classList.toggle('open');
+    // Founder letter toggle
+    $('#founder-letter-toggle')?.addEventListener('click', () => {
+      const box = $('#founder-letter-box');
+      const btn = $('#founder-letter-toggle');
+      if (!box) return;
+      const isHidden = box.style.display === 'none';
+      box.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Close Founder’s Letter' : 'Read Founder’s Letter';
     });
-    $$('#nav-links a').forEach((link) => {
-      link.addEventListener('click', () => $('#nav-links').classList.remove('open'));
-    });
+
+    $('#mobile-menu-btn')?.addEventListener('click', () => $('#nav-links').classList.toggle('open'));
+    $$('#nav-links a').forEach((link) => link.addEventListener('click', () => $('#nav-links').classList.remove('open')));
 
     $('#close-product-modal')?.addEventListener('click', () => closeModal('#product-modal'));
     $('#product-modal')?.addEventListener('click', (e) => {

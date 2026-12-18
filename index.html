@@ -12,6 +12,9 @@
 </head>
 <body>
 
+  <!-- Scroll Progress Gold Hairline -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+
   <!-- Announcement Bar -->
   <div class="announcement-bar">
     Complimentary Ritual Shipping Above ₹2,500 <span>✦</span> Small-Batch Vedic Botanicals <span>✦</span> Personal Founder Guidance Available
@@ -36,12 +39,12 @@
       </a>
 
       <ul class="nav-links" id="nav-links">
+        <li><a href="#alchemy">Alchemy</a></li>
         <li><a href="#collections">Collections</a></li>
         <li><a href="#rituals">Cosmic Rituals</a></li>
         <li><a href="#founder">The Founder</a></li>
         <li><a href="#shop">Apothecary</a></li>
         <li><a href="#discovery">Consult</a></li>
-        <li><a href="#footer" data-standard-page="about">House</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -59,11 +62,15 @@
     <!-- Editorial Hero Banner -->
     <section class="hero">
       <svg class="hero-celestial-bg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="250" cy="250" r="215" stroke="#3B1B14" stroke-width="1" stroke-dasharray="4 7" />
-        <circle cx="250" cy="250" r="150" stroke="#B79555" stroke-width="1" />
-        <ellipse cx="250" cy="250" rx="238" ry="74" transform="rotate(-28 250 250)" stroke="#3B1B14" stroke-width="1" />
+        <circle cx="250" cy="250" r="225" stroke="#3B1B14" stroke-width="1" stroke-dasharray="4 7" />
+        <circle cx="250" cy="250" r="158" stroke="#B79555" stroke-width="1" />
+        <ellipse cx="250" cy="250" rx="242" ry="74" transform="rotate(-28 250 250)" stroke="#3B1B14" stroke-width="1" />
         <circle cx="395" cy="118" r="11" stroke="#B79555" stroke-width="1.5" />
         <path d="M122 365a18 18 0 0 1-22-22 18 18 0 1 0 22 22Z" stroke="#3B1B14" stroke-width="1.5" />
+      </svg>
+      <svg class="hero-celestial-inner" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="180" stroke="#B79555" stroke-width="0.9" stroke-dasharray="2 6" />
+        <polygon points="200,28 214,68 200,82 186,68" stroke="#B79555" stroke-width="1" />
       </svg>
 
       <div class="container hero-grid">
@@ -81,7 +88,7 @@
 
           <div class="hero-cta-row">
             <a href="#shop" class="btn btn-primary">Explore The Apothecary</a>
-            <a href="#discovery" class="btn btn-outline">Consult the Founder</a>
+            <a href="#alchemy" class="btn btn-outline">Discover Botanical Alchemy</a>
           </div>
 
           <div class="hero-trust-strip">
@@ -106,6 +113,7 @@
               <img src="assets/images/hero-botanical.jpg" alt="Rare Earth Elements amber botanical dropper bottles and ceramic diffuser on lotus ivory stone" />
             </div>
           </div>
+          <span class="hero-note-pill">✦ Vetiver · Lotus · Sandal</span>
           <div class="hero-floating-card">
             <small>Surya · Chandra · Shani</small>
             <p>Botanicals attuned to cosmic rhythm &amp; sensory stillness.</p>
@@ -180,7 +188,25 @@
       </div>
     </section>
 
-    <!-- 02. Featured 5 Collections (Photographic Portals) -->
+    <!-- NEW 01B. Interactive Vedic Sensory Alchemy -->
+    <section class="alchemy-section reveal" id="alchemy">
+      <div class="container">
+        <span class="section-index section-index--olive">01B / Soil to Sanctuary</span>
+        <h2 class="section-heading" style="margin-top:0.7rem;">
+          Vedic <em>Sensory Alchemy</em>
+        </h2>
+        <p class="section-sub">
+          Tap each sacred botanical below to read our alchemist’s field notes—from harvest origin and copper-vessel distillation to its sensory signature.
+        </p>
+
+        <div class="alchemy-grid">
+          <div class="alchemy-wheel" id="alchemy-wheel"></div>
+          <div class="alchemy-note-card" id="alchemy-note-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Featured 5 Collections (Asymmetric Editorial Lookbook Grid) -->
     <section class="collections-section reveal" id="collections">
       <div class="container">
         <div class="section-header-row">
@@ -193,9 +219,7 @@
           <a href="#shop" class="btn btn-outline">View All 28 Planned SKUs</a>
         </div>
 
-        <div class="collections-grid" id="collections-grid">
-          <!-- Populated dynamically by js/app.js -->
-        </div>
+        <div class="collections-grid" id="collections-grid"></div>
       </div>
     </section>
 
@@ -209,16 +233,14 @@
               The Anatomy of a <em>Cosmic Ritual</em>
             </h2>
           </div>
-          <div class="ritual-tabs" style="margin-bottom:0;">
+          <div class="ritual-tabs">
             <button type="button" class="ritual-tab active" data-ritual="surya">☀ Surya · Dawn</button>
             <button type="button" class="ritual-tab" data-ritual="chandra">☽ Chandra · Dusk</button>
             <button type="button" class="ritual-tab" data-ritual="shani">♄ Shani · Grounding</button>
           </div>
         </div>
 
-        <div class="rituals-shell" id="cosmic-ritual-panel">
-          <!-- Populated dynamically -->
-        </div>
+        <div class="rituals-shell" id="cosmic-ritual-panel"></div>
       </div>
     </section>
 
@@ -248,9 +270,18 @@
           <p class="founder-bio">
             Raised amidst traditional Ayurvedic kitchen preparations and classic Kannauj perfumery stories, our founder set out to bridge ancestral Vedic wisdom with modern minimalist design—building formulations you can trust on first touch.
           </p>
-          <p class="founder-bio">
-            Every blend is tested in small batches for sensory harmony, honest botanical sourcing, and effortless daily use—whether you are new to chakra oils or curating a sacred home space.
-          </p>
+
+          <div class="founder-letter-box" id="founder-letter-box" style="display:none;">
+            “Every Rare Earth bottle starts with raw earth, patient time, and honest botanical care. Whether you choose a cooling lunar body wash or a grounding root chakra oil, my promise is that you never have to decode synthetic jargon—only listen to your senses and slow down for five quiet minutes each day.”
+          </div>
+
+          <!-- Editorial Signature Motif -->
+          <div class="founder-signature">
+            <svg width="140" height="36" viewBox="0 0 140 36" fill="none" stroke="#D7BD8A" stroke-width="1.3">
+              <path d="M8 26 C18 6, 32 8, 28 24 C25 32, 38 14, 46 20 C52 24, 58 14, 66 22 C74 28, 86 10, 96 18 C104 24, 118 16, 132 19" stroke-linecap="round" />
+            </svg>
+            <span style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);">Founder · Rare Earth Elements</span>
+          </div>
 
           <div class="founder-pillars">
             <span class="founder-pillar-item">✦ Small-Batch Formulated</span>
@@ -258,7 +289,10 @@
             <span class="founder-pillar-item">✦ Zero Clinical Overclaims</span>
           </div>
 
-          <a href="#discovery" class="btn btn-gold">Connect With the Founder →</a>
+          <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+            <a href="#discovery" class="btn btn-gold">Connect With the Founder →</a>
+            <button type="button" class="btn btn-outline-light" id="founder-letter-toggle">Read Founder’s Letter</button>
+          </div>
         </div>
       </div>
     </section>
@@ -271,12 +305,17 @@
           Explore Botanical <em>Formulations</em>
         </h2>
         <p class="section-sub">
-          Filter across all five collections. Click any formulation to inspect its sensory profile, key oils, ritual usage, and colour-coded chakra or planetary accent.
+          Filter across all five lines or explore by celestial energy. Hover any vessel to preview its Top, Heart &amp; Base aromatic notes.
         </p>
 
         <div class="filter-bar">
           <div class="filter-tabs" id="filter-tabs"></div>
           <div class="sku-counter" id="sku-counter"></div>
+        </div>
+
+        <div class="energy-strip">
+          <span style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--olive);font-weight:600;">Filter by Energy Aura:</span>
+          <div class="energy-pills" id="energy-pills"></div>
         </div>
 
         <div class="products-grid" id="products-grid"></div>
