@@ -1,11 +1,11 @@
 /**
- * Rare Earth Elements — Flagship Editorial Catalog, Sensory Alchemy, Cosmic Rituals & Standard Pages
+ * Aaranya Botanicals — Flagship Editorial Catalog, Sensory Alchemy, Cosmic Rituals & Standard Pages
  * Brand Palette:
  *   Mahogany #3B1B14 | Antique Gold #B79555 | Lotus Ivory #F4E8D1
  *   Sage #829477     | Olive #65734A        | Blush #E8C9C1
  */
 
-window.REE_DATA = {
+window.AARANYA_DATA = {
   collections: [
     {
       id: 'chakra-oils',
@@ -123,7 +123,7 @@ window.REE_DATA = {
         '02 · Warm 5 drops of Manipura Golden Amber Oil before bathing',
         '03 · Cleanse with Surya Citrus & Neroli Body Wash',
       ],
-      featuredProductId: 'ree-chk-03',
+      featuredProductId: 'aar-chk-03',
     },
     chandra: {
       planet: 'Chandra · The Moon',
@@ -136,7 +136,7 @@ window.REE_DATA = {
         '02 · Bathe slowly with cooling Soma Lunar Milk Wash',
         '03 · Press Anahata Rose & Lotus Elixir onto damp pulse points',
       ],
-      featuredProductId: 'ree-chk-02',
+      featuredProductId: 'aar-chk-02',
     },
     shani: {
       planet: 'Shani · Saturn',
@@ -149,15 +149,15 @@ window.REE_DATA = {
         '02 · Massage soles and shoulders with Muladhara Earth Root Oil',
         '03 · Dab Kashi Sanctum Sandal Attar before quiet meditation',
       ],
-      featuredProductId: 'ree-kit-01',
+      featuredProductId: 'aar-kit-01',
     },
   },
 
   products: [
     // 1. Chakra & Wellness Oils
     {
-      id: 'ree-chk-01',
-      sku: 'REE-OIL-01',
+      id: 'aar-chk-01',
+      sku: 'AB-OIL-01',
       line: 'chakra-oils',
       lineLabel: 'Chakra & Wellness Oils',
       name: 'Muladhara Earth Root Oil',
@@ -175,8 +175,8 @@ window.REE_DATA = {
       ritualUsage: 'Warm 5–6 drops between your palms before a slow evening bath. Massage along the soles of the feet and lower spine with unhurried circular strokes.',
     },
     {
-      id: 'ree-chk-02',
-      sku: 'REE-OIL-02',
+      id: 'aar-chk-02',
+      sku: 'AB-OIL-02',
       line: 'chakra-oils',
       lineLabel: 'Chakra & Wellness Oils',
       name: 'Anahata Rose & Lotus Elixir',
@@ -194,8 +194,8 @@ window.REE_DATA = {
       ritualUsage: 'Press 3 drops gently onto damp skin after misting, breathing in the floral heart notes slowly for three calm cycles.',
     },
     {
-      id: 'ree-chk-03',
-      sku: 'REE-OIL-03',
+      id: 'aar-chk-03',
+      sku: 'AB-OIL-03',
       line: 'chakra-oils',
       lineLabel: 'Chakra & Wellness Oils',
       name: 'Manipura Golden Amber Oil',
@@ -215,8 +215,8 @@ window.REE_DATA = {
 
     // 2. Planetary Body Washes
     {
-      id: 'ree-bdy-01',
-      sku: 'REE-WSH-01',
+      id: 'aar-bdy-01',
+      sku: 'AB-WSH-01',
       line: 'body-washes',
       lineLabel: 'Planetary Body Washes',
       name: 'Soma Lunar Milk Wash',
@@ -234,8 +234,8 @@ window.REE_DATA = {
       ritualUsage: 'Lather onto wet skin during evening showers; let the cool lunar aroma settle before rinsing with lukewarm water.',
     },
     {
-      id: 'ree-bdy-02',
-      sku: 'REE-WSH-02',
+      id: 'aar-bdy-02',
+      sku: 'AB-WSH-02',
       line: 'body-washes',
       lineLabel: 'Planetary Body Washes',
       name: 'Surya Citrus & Neroli Wash',
@@ -253,8 +253,8 @@ window.REE_DATA = {
       ritualUsage: 'Use in morning bathing rituals to leave skin softly cleansed, refreshed, and lightly scented with sunlit botanicals.',
     },
     {
-      id: 'ree-bdy-03',
-      sku: 'REE-WSH-03',
+      id: 'aar-bdy-03',
+      sku: 'AB-WSH-03',
       line: 'body-washes',
       lineLabel: 'Planetary Body Washes',
       name: 'Shani Vetiver & Charcoal Wash',
@@ -274,8 +274,8 @@ window.REE_DATA = {
 
     // 3. Temple Fragrances
     {
-      id: 'ree-frg-01',
-      sku: 'REE-ATT-01',
+      id: 'aar-frg-01',
+      sku: 'AB-ATT-01',
       line: 'temple-fragrances',
       lineLabel: 'Temple Fragrances',
       name: 'Kashi Sanctum Sandal Attar',
@@ -293,8 +293,8 @@ window.REE_DATA = {
       ritualUsage: 'Dab one drop onto inner wrists and behind the ears using the glass dip-wand before meditation or evening gatherings.',
     },
     {
-      id: 'ree-frg-02',
-      sku: 'REE-ATT-02',
+      id: 'aar-frg-02',
+      sku: 'AB-ATT-02',
       line: 'temple-fragrances',
       lineLabel: 'Temple Fragrances',
       name: 'Mitti & Monsoon Rain Attar',
@@ -312,8 +312,8 @@ window.REE_DATA = {
       ritualUsage: 'Apply sparingly to pulse points; the warm earthiness evolves delicately over 6–8 hours.',
     },
     {
-      id: 'ree-frg-03',
-      sku: 'REE-ATT-03',
+      id: 'aar-frg-03',
+      sku: 'AB-ATT-03',
       line: 'temple-fragrances',
       lineLabel: 'Temple Fragrances',
       name: 'Champaka Dawn Roll-On',
@@ -333,8 +333,8 @@ window.REE_DATA = {
 
     // 4. Diffusers
     {
-      id: 'ree-dif-01',
-      sku: 'REE-DIF-01',
+      id: 'aar-dif-01',
+      sku: 'AB-DIF-01',
       line: 'diffusers',
       lineLabel: 'Diffusers',
       name: 'Vedic Dusk Reed Diffuser',
@@ -352,8 +352,8 @@ window.REE_DATA = {
       ritualUsage: 'Place 5 rattan reeds into the ceramic vessel in your living space or study; flip reeds weekly to refresh the quiet aroma.',
     },
     {
-      id: 'ree-dif-02',
-      sku: 'REE-DIF-02',
+      id: 'aar-dif-02',
+      sku: 'AB-DIF-02',
       line: 'diffusers',
       lineLabel: 'Diffusers',
       name: 'Prana Morning Temple Blend',
@@ -371,8 +371,8 @@ window.REE_DATA = {
       ritualUsage: 'Add 6–8 drops to a brass water-bowl diffuser or ceramic tealight burner at sunrise.',
     },
     {
-      id: 'ree-dif-03',
-      sku: 'REE-DIF-03',
+      id: 'aar-dif-03',
+      sku: 'AB-DIF-03',
       line: 'diffusers',
       lineLabel: 'Diffusers',
       name: 'Sacred Cedar & Rose Mist Diffuser',
@@ -392,8 +392,8 @@ window.REE_DATA = {
 
     // 5. Detox Kits
     {
-      id: 'ree-kit-01',
-      sku: 'REE-KIT-01',
+      id: 'aar-kit-01',
+      sku: 'AB-KIT-01',
       line: 'detox-kits',
       lineLabel: 'Detox Kits',
       name: 'Sattvic Weekend Ritual Box',
@@ -411,8 +411,8 @@ window.REE_DATA = {
       ritualUsage: 'Set aside 30 unhurried minutes on Sunday evening: dry brush, warm oil massage, and a soothing lunar rinse.',
     },
     {
-      id: 'ree-kit-02',
-      sku: 'REE-KIT-02',
+      id: 'aar-kit-02',
+      sku: 'AB-KIT-02',
       line: 'detox-kits',
       lineLabel: 'Detox Kits',
       name: 'Solar Renewal Apothecary Kit',
@@ -430,8 +430,8 @@ window.REE_DATA = {
       ritualUsage: 'Follow the morning 3-step sequence: gentle silk exfoliation, sunlit oil infusion, and warm botanical cleanse.',
     },
     {
-      id: 'ree-kit-03',
-      sku: 'REE-KIT-03',
+      id: 'aar-kit-03',
+      sku: 'AB-KIT-03',
       line: 'detox-kits',
       lineLabel: 'Detox Kits',
       name: 'Celestial Sleep Sanctuary Kit',
@@ -452,10 +452,10 @@ window.REE_DATA = {
 
   standardPages: {
     about: {
-      title: 'About Rare Earth Elements',
+      title: 'About Aaranya Botanicals',
       subtitle: 'Rooted in Vedic Wisdom. Born of the Earth.',
       html: `
-        <p><strong>Rare Earth Elements</strong> is a homegrown Indian Ayurvedic skincare and botanical fragrance house crafted for unhurried daily rituals. Every formulation begins with whole-plant macerations, cold-pressed oils, and traditional Kannauj-inspired distillations.</p>
+        <p><strong>Aaranya Botanicals</strong> is a concept Indian Ayurvedic skincare and botanical fragrance storefront created as a flagship D2C showcase by <strong>Selvakumar S</strong>. Every section demonstrates how editorial luxury storytelling, pure botanical imagery, and frictionless conversion flows work together.</p>
         <p>Rather than chasing fast trends, our apothecary honours the quiet rhythm of nature—pairing time-tested Vedic botanicals with subtle celestial symbolism (Sun, Moon, and Saturn motifs) to turn everyday self-care into a grounded, sensory pause.</p>
         <ul>
           <li><strong>Pure Botanicals:</strong> Small-batch cold-pressed oils, hydrosols, and alcohol-free attars.</li>
@@ -470,9 +470,9 @@ window.REE_DATA = {
       html: `
         <p>Whether you are exploring chakra oils for the first time or looking for thoughtful gifting sets, our founder and apothecary desk are happy to guide you.</p>
         <ul>
-          <li><strong>Concierge Email:</strong> care@rareearthelements.in</li>
-          <li><strong>WhatsApp Ritual Desk:</strong> +91 80824 74043 (Mon–Sat, 10:00 AM – 6:30 PM IST)</li>
-          <li><strong>Studio Address:</strong> Rare Earth Elements Botanical Studio, India</li>
+          <li><strong>Developer Email:</strong> selvakumarworkofficial@gmail.com</li>
+          <li><strong>WhatsApp:</strong> +91 88380 38576 (Want this custom D2C design for your brand?)</li>
+          <li><strong>Portfolio:</strong> <a href="https://selvakumar-cmd.github.io" target="_blank" rel="noopener">selvakumar-cmd.github.io</a> &bull; Chennai, India</li>
         </ul>
         <p>Prefer personal guidance? Use our <em>"Not Sure Where to Start?"</em> Guided Discovery form on the homepage to receive tailored ritual notes directly on WhatsApp or email.</p>
       `,
@@ -493,7 +493,7 @@ window.REE_DATA = {
       title: 'Privacy Policy',
       subtitle: 'Respecting your quiet trust.',
       html: `
-        <p>Rare Earth Elements collects only the information needed to respond to your ritual consultations, prepare orders, and share updates you explicitly opt into.</p>
+        <p>Aaranya Botanicals (showcase concept) collects only the information needed to demonstrate consultation and order-enquiry flows.</p>
         <ul>
           <li>Your skin/ritual preferences submitted via the Guided Discovery form are used solely to recommend botanical blends and respond via your chosen channel (WhatsApp or email).</li>
           <li>We never sell or rent customer contact details to third parties.</li>
@@ -503,13 +503,13 @@ window.REE_DATA = {
     },
     terms: {
       title: 'Terms of Service',
-      subtitle: 'Guidelines for using rareearthelements.in.',
+      subtitle: 'Guidelines for this showcase concept.',
       html: `
-        <p>Welcome to <strong>Rare Earth Elements</strong>. By browsing this website or placing an enquiry/order, you agree to the following terms:</p>
+        <p>Welcome to the <strong>Aaranya Botanicals</strong> showcase concept, designed and built by <strong>Selvakumar S</strong> to demonstrate modern D2C e-commerce UX:</p>
         <ul>
           <li><strong>Botanical Care Notice:</strong> Our oils, body washes, fragrances, and diffusers are cosmetic and aromatic self-care formulations designed for external/ritual use only. They are not intended to diagnose, treat, cure, or prevent any medical condition. Always perform a patch test before first use.</li>
           <li><strong>Pricing & GST:</strong> All listed prices are in Indian Rupees (INR) and inclusive of applicable taxes where specified.</li>
-          <li><strong>Intellectual Property:</strong> All brand motifs, photography, and copy remain the sole property of Rare Earth Elements.</li>
+          <li><strong>Showcase Notice:</strong> All brand motifs, product copy, and layout architecture can be fully customized for your own brand launch (Option A Catalog or Option B Full E-Commerce).</li>
         </ul>
       `,
     },

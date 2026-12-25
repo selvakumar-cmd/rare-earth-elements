@@ -1,9 +1,9 @@
 /**
- * Rare Earth Elements — Creative Editorial Flagship Controller
+ * Aaranya Botanicals — Creative Editorial Flagship Controller
  */
 
 (function () {
-  const { collections, botanicalAlchemy, cosmicRituals, products, standardPages } = window.REE_DATA;
+  const { collections, botanicalAlchemy, cosmicRituals, products, standardPages } = window.AARANYA_DATA;
 
   const state = {
     activeLine: 'all',
@@ -11,8 +11,8 @@
     activeAlchemy: 'lotus',
     activeRitual: 'surya',
     bag: [
-      { productId: 'ree-chk-01', qty: 1 },
-      { productId: 'ree-frg-01', qty: 1 },
+      { productId: 'aar-chk-01', qty: 1 },
+      { productId: 'aar-frg-01', qty: 1 },
     ],
     discovery: {
       skin: 'dry',
@@ -375,8 +375,8 @@
 
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.75rem;">
             <button type="button" class="btn btn-primary" id="modal-add-bag">Add to Ritual Bag</button>
-            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/918082474043?text=${encodeURIComponent(
-              `Namaste! I would like to enquire about ${p.name} (${p.sku} · ${p.volume}) from Rare Earth Elements.`
+            <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/918838038576?text=${encodeURIComponent(
+              `Hi Selvakumar! I saw ${p.name} (${p.sku} · ${p.volume}) on your Aaranya Botanicals D2C showcase and would love a custom store like this for my brand.`
             )}">Enquire on WhatsApp</a>
           </div>
         </div>
@@ -398,7 +398,7 @@
     if (!page) return;
     $('#standard-modal-body').innerHTML = `
       <div class="standard-page-body">
-        <span class="eyebrow eyebrow--dark">Rare Earth Elements · Standard Page Preview</span>
+        <span class="eyebrow eyebrow--dark">Aaranya Botanicals · Standard Page Preview</span>
         <h2 style="margin-top:0.5rem;">${page.title}</h2>
         <p style="font-family:var(--font-serif);font-style:italic;font-size:1.25rem;color:var(--gold);margin-bottom:1.5rem;">${page.subtitle}</p>
         ${page.html}
@@ -477,11 +477,11 @@
 
     totalEl.textContent = formatINR(grandTotal);
 
-    const waMessage = `Namaste Rare Earth Elements! I would like to place an order enquiry:\n\n${linesForWa.join(
+    const waMessage = `Hi Selvakumar! Testing the Aaranya Botanicals D2C bag flow:\n\n${linesForWa.join(
       '\n'
-    )}\n\nEstimated Total: ${formatINR(grandTotal)}\nPlease share availability and next steps.`;
+    )}\n\nEstimated Total: ${formatINR(grandTotal)}\nInterested in a custom D2C website like this!`;
 
-    waBtn.setAttribute('href', `https://wa.me/918082474043?text=${encodeURIComponent(waMessage)}`);
+    waBtn.setAttribute('href', `https://wa.me/918838038576?text=${encodeURIComponent(waMessage)}`);
 
     $$('[data-qty-minus]').forEach((b) => b.addEventListener('click', () => updateQty(b.dataset.qtyMinus, -1)));
     $$('[data-qty-plus]').forEach((b) => b.addEventListener('click', () => updateQty(b.dataset.qtyPlus, 1)));
@@ -530,7 +530,7 @@
         .filter((p) => p.tags.includes(state.discovery.mood) || p.tags.includes(state.discovery.skin))
         .slice(0, 3);
 
-      const waText = `Namaste! I'm ${name}.\nI completed the Rare Earth Elements Guided Discovery:\n• Skin/Ritual Focus: ${state.discovery.skinLabel}\n• Mood/Intention: ${state.discovery.moodLabel}\n• Preferred Reply: ${channel} (${contact})\n${
+      const waText = `Hi Selvakumar! I'm ${name}.\nI tested the Aaranya Botanicals Guided Discovery flow:\n• Skin/Ritual Focus: ${state.discovery.skinLabel}\n• Mood/Intention: ${state.discovery.moodLabel}\n• Preferred Reply: ${channel} (${contact})\n${
         notes ? `• Notes: ${notes}\n` : ''
       }Suggested blends from preview: ${matches.map((m) => m.name).join(', ')}.`;
 
@@ -558,11 +558,11 @@
             .join('')}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-          <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/918082474043?text=${encodeURIComponent(
+          <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/918838038576?text=${encodeURIComponent(
             waText
           )}">Send to Founder via WhatsApp</a>
-          <a class="btn btn-outline btn-sm" href="mailto:care@rareearthelements.in?subject=${encodeURIComponent(
-            'Guided Discovery Enquiry — ' + name
+          <a class="btn btn-outline btn-sm" href="mailto:selvakumarworkofficial@gmail.com?subject=${encodeURIComponent(
+            'Aaranya Botanicals D2C Demo Enquiry — ' + name
           )}&body=${encodeURIComponent(waText)}">Send via Email</a>
         </div>
       `;
