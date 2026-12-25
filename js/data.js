@@ -1,11 +1,11 @@
 /**
- * Aaranya Botanicals — Flagship Editorial Catalog, Sensory Alchemy, Cosmic Rituals & Standard Pages
+ * Sol & Root — Flagship Editorial Catalog, Sensory Alchemy, Cosmic Rituals & Standard Pages
  * Brand Palette:
  *   Mahogany #3B1B14 | Antique Gold #B79555 | Lotus Ivory #F4E8D1
  *   Sage #829477     | Olive #65734A        | Blush #E8C9C1
  */
 
-window.AARANYA_DATA = {
+window.SOL_ROOT_DATA = {
   collections: [
     {
       id: 'chakra-oils',
@@ -123,7 +123,7 @@ window.AARANYA_DATA = {
         '02 · Warm 5 drops of Manipura Golden Amber Oil before bathing',
         '03 · Cleanse with Surya Citrus & Neroli Body Wash',
       ],
-      featuredProductId: 'aar-chk-03',
+      featuredProductId: 'sr-chk-03',
     },
     chandra: {
       planet: 'Chandra · The Moon',
@@ -136,7 +136,7 @@ window.AARANYA_DATA = {
         '02 · Bathe slowly with cooling Soma Lunar Milk Wash',
         '03 · Press Anahata Rose & Lotus Elixir onto damp pulse points',
       ],
-      featuredProductId: 'aar-chk-02',
+      featuredProductId: 'sr-chk-02',
     },
     shani: {
       planet: 'Shani · Saturn',
@@ -149,15 +149,15 @@ window.AARANYA_DATA = {
         '02 · Massage soles and shoulders with Muladhara Earth Root Oil',
         '03 · Dab Kashi Sanctum Sandal Attar before quiet meditation',
       ],
-      featuredProductId: 'aar-kit-01',
+      featuredProductId: 'sr-kit-01',
     },
   },
 
   products: [
     // 1. Chakra & Wellness Oils
     {
-      id: 'aar-chk-01',
-      sku: 'AB-OIL-01',
+      id: 'sr-chk-01',
+      sku: 'SR-OIL-01',
       line: 'chakra-oils',
       lineLabel: 'Chakra & Wellness Oils',
       name: 'Muladhara Earth Root Oil',
@@ -175,8 +175,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Warm 5–6 drops between your palms before a slow evening bath. Massage along the soles of the feet and lower spine with unhurried circular strokes.',
     },
     {
-      id: 'aar-chk-02',
-      sku: 'AB-OIL-02',
+      id: 'sr-chk-02',
+      sku: 'SR-OIL-02',
       line: 'chakra-oils',
       lineLabel: 'Chakra & Wellness Oils',
       name: 'Anahata Rose & Lotus Elixir',
@@ -194,8 +194,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Press 3 drops gently onto damp skin after misting, breathing in the floral heart notes slowly for three calm cycles.',
     },
     {
-      id: 'aar-chk-03',
-      sku: 'AB-OIL-03',
+      id: 'sr-chk-03',
+      sku: 'SR-OIL-03',
       line: 'chakra-oils',
       lineLabel: 'Chakra & Wellness Oils',
       name: 'Manipura Golden Amber Oil',
@@ -215,8 +215,8 @@ window.AARANYA_DATA = {
 
     // 2. Planetary Body Washes
     {
-      id: 'aar-bdy-01',
-      sku: 'AB-WSH-01',
+      id: 'sr-bdy-01',
+      sku: 'SR-WSH-01',
       line: 'body-washes',
       lineLabel: 'Planetary Body Washes',
       name: 'Soma Lunar Milk Wash',
@@ -234,8 +234,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Lather onto wet skin during evening showers; let the cool lunar aroma settle before rinsing with lukewarm water.',
     },
     {
-      id: 'aar-bdy-02',
-      sku: 'AB-WSH-02',
+      id: 'sr-bdy-02',
+      sku: 'SR-WSH-02',
       line: 'body-washes',
       lineLabel: 'Planetary Body Washes',
       name: 'Surya Citrus & Neroli Wash',
@@ -253,8 +253,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Use in morning bathing rituals to leave skin softly cleansed, refreshed, and lightly scented with sunlit botanicals.',
     },
     {
-      id: 'aar-bdy-03',
-      sku: 'AB-WSH-03',
+      id: 'sr-bdy-03',
+      sku: 'SR-WSH-03',
       line: 'body-washes',
       lineLabel: 'Planetary Body Washes',
       name: 'Shani Vetiver & Charcoal Wash',
@@ -274,8 +274,8 @@ window.AARANYA_DATA = {
 
     // 3. Temple Fragrances
     {
-      id: 'aar-frg-01',
-      sku: 'AB-ATT-01',
+      id: 'sr-frg-01',
+      sku: 'SR-ATT-01',
       line: 'temple-fragrances',
       lineLabel: 'Temple Fragrances',
       name: 'Kashi Sanctum Sandal Attar',
@@ -293,8 +293,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Dab one drop onto inner wrists and behind the ears using the glass dip-wand before meditation or evening gatherings.',
     },
     {
-      id: 'aar-frg-02',
-      sku: 'AB-ATT-02',
+      id: 'sr-frg-02',
+      sku: 'SR-ATT-02',
       line: 'temple-fragrances',
       lineLabel: 'Temple Fragrances',
       name: 'Mitti & Monsoon Rain Attar',
@@ -312,8 +312,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Apply sparingly to pulse points; the warm earthiness evolves delicately over 6–8 hours.',
     },
     {
-      id: 'aar-frg-03',
-      sku: 'AB-ATT-03',
+      id: 'sr-frg-03',
+      sku: 'SR-ATT-03',
       line: 'temple-fragrances',
       lineLabel: 'Temple Fragrances',
       name: 'Champaka Dawn Roll-On',
@@ -333,8 +333,8 @@ window.AARANYA_DATA = {
 
     // 4. Diffusers
     {
-      id: 'aar-dif-01',
-      sku: 'AB-DIF-01',
+      id: 'sr-dif-01',
+      sku: 'SR-DIF-01',
       line: 'diffusers',
       lineLabel: 'Diffusers',
       name: 'Vedic Dusk Reed Diffuser',
@@ -352,8 +352,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Place 5 rattan reeds into the ceramic vessel in your living space or study; flip reeds weekly to refresh the quiet aroma.',
     },
     {
-      id: 'aar-dif-02',
-      sku: 'AB-DIF-02',
+      id: 'sr-dif-02',
+      sku: 'SR-DIF-02',
       line: 'diffusers',
       lineLabel: 'Diffusers',
       name: 'Prana Morning Temple Blend',
@@ -371,8 +371,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Add 6–8 drops to a brass water-bowl diffuser or ceramic tealight burner at sunrise.',
     },
     {
-      id: 'aar-dif-03',
-      sku: 'AB-DIF-03',
+      id: 'sr-dif-03',
+      sku: 'SR-DIF-03',
       line: 'diffusers',
       lineLabel: 'Diffusers',
       name: 'Sacred Cedar & Rose Mist Diffuser',
@@ -392,8 +392,8 @@ window.AARANYA_DATA = {
 
     // 5. Detox Kits
     {
-      id: 'aar-kit-01',
-      sku: 'AB-KIT-01',
+      id: 'sr-kit-01',
+      sku: 'SR-KIT-01',
       line: 'detox-kits',
       lineLabel: 'Detox Kits',
       name: 'Sattvic Weekend Ritual Box',
@@ -411,8 +411,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Set aside 30 unhurried minutes on Sunday evening: dry brush, warm oil massage, and a soothing lunar rinse.',
     },
     {
-      id: 'aar-kit-02',
-      sku: 'AB-KIT-02',
+      id: 'sr-kit-02',
+      sku: 'SR-KIT-02',
       line: 'detox-kits',
       lineLabel: 'Detox Kits',
       name: 'Solar Renewal Apothecary Kit',
@@ -430,8 +430,8 @@ window.AARANYA_DATA = {
       ritualUsage: 'Follow the morning 3-step sequence: gentle silk exfoliation, sunlit oil infusion, and warm botanical cleanse.',
     },
     {
-      id: 'aar-kit-03',
-      sku: 'AB-KIT-03',
+      id: 'sr-kit-03',
+      sku: 'SR-KIT-03',
       line: 'detox-kits',
       lineLabel: 'Detox Kits',
       name: 'Celestial Sleep Sanctuary Kit',
@@ -452,10 +452,10 @@ window.AARANYA_DATA = {
 
   standardPages: {
     about: {
-      title: 'About Aaranya Botanicals',
+      title: 'About Sol & Root',
       subtitle: 'Rooted in Vedic Wisdom. Born of the Earth.',
       html: `
-        <p><strong>Aaranya Botanicals</strong> is a concept Indian Ayurvedic skincare and botanical fragrance storefront created as a flagship D2C showcase by <strong>Selvakumar S</strong>. Every section demonstrates how editorial luxury storytelling, pure botanical imagery, and frictionless conversion flows work together.</p>
+        <p><strong>Sol &amp; Root</strong> is a concept Indian Ayurvedic skincare and botanical fragrance storefront created as a flagship D2C showcase by <strong>Selvakumar S</strong>. Every section demonstrates how editorial luxury storytelling, pure botanical imagery, and frictionless conversion flows work together.</p>
         <p>Rather than chasing fast trends, our apothecary honours the quiet rhythm of nature—pairing time-tested Vedic botanicals with subtle celestial symbolism (Sun, Moon, and Saturn motifs) to turn everyday self-care into a grounded, sensory pause.</p>
         <ul>
           <li><strong>Pure Botanicals:</strong> Small-batch cold-pressed oils, hydrosols, and alcohol-free attars.</li>
@@ -493,7 +493,7 @@ window.AARANYA_DATA = {
       title: 'Privacy Policy',
       subtitle: 'Respecting your quiet trust.',
       html: `
-        <p>Aaranya Botanicals (showcase concept) collects only the information needed to demonstrate consultation and order-enquiry flows.</p>
+        <p>Sol &amp; Root (showcase concept) collects only the information needed to demonstrate consultation and order-enquiry flows.</p>
         <ul>
           <li>Your skin/ritual preferences submitted via the Guided Discovery form are used solely to recommend botanical blends and respond via your chosen channel (WhatsApp or email).</li>
           <li>We never sell or rent customer contact details to third parties.</li>
@@ -505,7 +505,7 @@ window.AARANYA_DATA = {
       title: 'Terms of Service',
       subtitle: 'Guidelines for this showcase concept.',
       html: `
-        <p>Welcome to the <strong>Aaranya Botanicals</strong> showcase concept, designed and built by <strong>Selvakumar S</strong> to demonstrate modern D2C e-commerce UX:</p>
+        <p>Welcome to the <strong>Sol &amp; Root</strong> showcase concept, designed and built by <strong>Selvakumar S</strong> to demonstrate modern D2C e-commerce UX:</p>
         <ul>
           <li><strong>Botanical Care Notice:</strong> Our oils, body washes, fragrances, and diffusers are cosmetic and aromatic self-care formulations designed for external/ritual use only. They are not intended to diagnose, treat, cure, or prevent any medical condition. Always perform a patch test before first use.</li>
           <li><strong>Pricing & GST:</strong> All listed prices are in Indian Rupees (INR) and inclusive of applicable taxes where specified.</li>
